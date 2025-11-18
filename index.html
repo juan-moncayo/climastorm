@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClimaStorm - Dashboard Meteorológico</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <!-- Sección de Login -->
+    <aside id="auth-section">
+        <div class="login-container">
+            <h1>ClimaStorm</h1>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Usuario" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button type="submit">Iniciar Sesión</button>
+            </form>
+            <p class="hint">Usuario: jamesd| Contraseña: jamesdpass</p>
+            <div id="auth-error"></div>
+        </div>
+    </aside>
+
+    <!-- Dashboard Principal (oculto hasta login) -->
+    <main id="dashboard" style="display: none;">
+        <header>
+            <h2>Dashboard de Clima</h2>
+            <div id="user-info"></div>
+            <button id="logout-btn">Cerrar Sesión</button>
+        </header>
+
+        <section class="dashboard-content">
+            <!-- Lista de ciudades guardadas -->
+            <div class="cities-panel">
+                <h3>Mis Ciudades</h3>
+                <div id="cities-list"></div>
+            </div>
+
+            <!-- Información del clima -->
+            <div class="weather-panel">
+                <div id="loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando datos...</p>
+                </div>
+                <div id="weather-info"></div>
+                <div id="notifications"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Template para items de ciudad -->
+    <template id="city-item-template">
+        <div class="city-item">
+            <strong class="city-name"></strong>
+            <span class="city-status"></span>
+        </div>
+    </template>
+
+    <!-- Template para notificaciones -->
+    <template id="notification-template">
+        <div class="notification">
+            <span class="notification-message"></span>
+        </div>
+    </template>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
